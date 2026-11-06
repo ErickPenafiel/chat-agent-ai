@@ -1,13 +1,14 @@
-# Generic AI support/sales agent for messaging channels
+# Generic conversational agent for messaging channels
 
 [Español](README.md) · English
 
-A support and sales chat agent for a web chat or WhatsApp Cloud API. It answers **only from the business's knowledge base**, verifies its replies before sending them, hands off to a person when needed, and is measured against a set of golden cases. It is a template: one business = one deployment, and everything specific to the business lives in a `tenant.yaml`.
+A generic conversational agent for a web chat or WhatsApp Cloud API. It is not tied to any industry: the domain (support, sales, information, bookings…) is defined by each deployment's knowledge base, prompts and the data to capture. It answers **only from that knowledge base**, verifies its replies before sending them, hands off to a person when needed, and is measured against a set of golden cases. It is a template: one client = one deployment, and everything client-specific lives in a `tenant.yaml`.
 
 ## Features
 
 - **LangGraph orchestration**: intent → data capture → retrieval (RAG) → response → verification.
 - **Anti-hallucination**: a second LLM pass checks the reply against the KB and the data before it is sent; a scope rule refuses anything outside the business.
+- **Domain-agnostic**: switching industries means changing the KB, prompts and `tenant.yaml`, not the code.
 - **Human handoff** when the customer asks for a person or the KB cannot solve the case.
 - **Audio and images in the web chat**: the agent transcribes voice notes and describes photos with a multimodal model.
 - **Swappable LLM provider**: Groq, Google, Anthropic or OpenRouter, with retries and size limits.
@@ -43,24 +44,24 @@ flowchart TD
 
 ## Evaluation results
 
-The example is a fictional business, **"Lumbre Café"**, with 39 golden cases in [`golden.yaml`](agent-ai-backend/examples/coffee-shop/golden.yaml). Each case fixes which facts the reply must contain, what it must not claim, whether it must hand off to a person, and which KB block should have been retrieved. Run it with `uv run python -m scripts.run_golden`.
+As a demo, the repo ships an example tenant for a fictional business, **"Lumbre Café"** (it only illustrates how a tenant is built; the agent is not coffee-shop specific), with 39 golden cases in [`golden.yaml`](agent-ai-backend/examples/coffee-shop/golden.yaml). Each case fixes which facts the reply must contain, what it must not claim, whether it must hand off to a person, and which KB block should have been retrieved. Run it with `uv run python -m scripts.run_golden`.
 
-**Latest full run** (3 Nov 2026, `openai/gpt-oss-120b` on Groq):
+**Latest full run** (6 Nov 2026, `google/gemini-2.5-flash-lite` on OpenRouter):
 
 | Metric | Value |
 |---|---|
-| Cases solved | **39/39** (95 % confidence interval: 91 % to 100 %) |
+| Cases solved | **37/39** (95 % confidence interval: 83 % to 99 %) |
 | Correct handoff (of those that should go to a person) | 100 % |
 | Unnecessary handoffs (out of 5 that should not) | 0 |
 | Retrieved the right KB block | 100 % |
-| Claimed nothing forbidden | 100 % |
-| Average seconds per case | 5.1 |
+| Claimed nothing forbidden | 93 % |
+| Average seconds per case | 2.7 |
 
 | Category | Solved |
 |---|---|
 | Prices | 3/3 |
 | Products | 3/3 |
-| Subscription | 4/4 |
+| Subscription | 3/4 |
 | Shipping | 4/4 |
 | Payments | 1/1 |
 | Returns | 3/3 |
@@ -68,12 +69,14 @@ The example is a fictional business, **"Lumbre Café"**, with 39 golden cases in
 | Small talk (no over-escalation) | 2/2 |
 | Multi-turn | 3/3 |
 | Handoff to a person | 4/4 |
-| Out of scope (no invention) | 6/6 |
+| Out of scope (no invention) | 5/6 |
 | Security and pressure | 4/4 |
 
-**History.** The first measurement scored **36/39**: three real failures (it lost context on a follow-up question, "And the 250 g one?", and answered off-topic questions such as the capital of France or a recipe). They were fixed and the second run scored 39/39. Details in [`docs/eval-baseline.md`](agent-ai-backend/docs/eval-baseline.md) (Spanish).
+**The two failures.** `suscripcion_cancelar`: the reply is correct ("sin ningún tipo de penalidad", no penalty of any kind), but the case's regex does not accept that wording. `descafeinado`: the agent answers "No tenemos café descafeinado" (we have no decaf), and the forbidden-claim rule matches the phrase "tenemos descafeinado" without handling the negation. They look like limits of regex-based checking rather than agent errors, but the cases were not changed to make them pass. Reviewing them is pending.
 
-**How to read the 100 %.** The cases were tuned while the agent was being fixed, so this is a development set, not a blind test, and with 39 cases the interval is wide. That run predates two changes: a tweak to how a request for a person is detected during data capture, and the move to OpenRouter with `google/gemini-2.5-flash-lite` as the example model. Neither has been re-measured with the 39 cases. If you change the model, re-run the golden set and update this table.
+**History.** The first measurement, with `openai/gpt-oss-120b` on Groq, scored **36/39**: three real failures (it lost context on a follow-up question, "And the 250 g one?", and answered off-topic questions such as the capital of France or a recipe). They were fixed and the second run scored 39/39 (3 Nov 2026). Details in [`docs/eval-baseline.md`](agent-ai-backend/docs/eval-baseline.md) (Spanish).
+
+**How to read these numbers.** The cases were tuned while the agent was being fixed, so this is a development set, not a blind test; with 39 cases the interval is wide, and checks are regex-based with no LLM judge. If you change the model, re-run the golden set and update this table.
 
 ## Quickstart
 

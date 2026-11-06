@@ -1,16 +1,17 @@
-# Agente IA genérico de soporte/ventas por mensajería
+# Agente conversacional genérico por mensajería
 
 [![CI](https://github.com/ErickPenafiel/chat-agent-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ErickPenafiel/chat-agent-ai/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Español · [English](README.en.md)
 
-Agente conversacional de soporte y ventas que atiende por un chat web o por WhatsApp Cloud API. Responde **solo con la base de conocimiento del negocio**, verifica sus respuestas antes de enviarlas, pasa a una persona cuando hace falta y se mide con un conjunto de casos dorados. Es una plantilla: un negocio = un despliegue, y todo lo propio del negocio vive en un `tenant.yaml`.
+Agente conversacional genérico que atiende por un chat web o por WhatsApp Cloud API. No está atado a ningún rubro: el dominio (soporte, ventas, información, reservas…) lo define la base de conocimiento, los prompts y los datos a capturar de cada despliegue. Responde **solo con esa base de conocimiento**, verifica sus respuestas antes de enviarlas, pasa a una persona cuando hace falta y se mide con un conjunto de casos dorados. Es una plantilla: un cliente = un despliegue, y todo lo propio del cliente vive en un `tenant.yaml`.
 
 ## Qué tiene
 
 - **Orquestación con LangGraph**: intención → captura de datos → recuperación (RAG) → respuesta → verificación.
 - **Anti-alucinación**: un segundo paso del LLM compara la respuesta con la KB y los datos antes de enviarla; una regla de alcance rechaza lo ajeno al negocio.
+- **Agnóstico del dominio**: cambiar de rubro es cambiar la KB, los prompts y el `tenant.yaml`, no el código.
 - **Escalamiento a una persona** cuando el cliente la pide o el caso no se resuelve con la KB.
 - **Audio e imágenes en el chat web**: el agente transcribe las notas de voz y describe las fotos con un modelo multimodal.
 - **Proveedor de LLM intercambiable**: Groq, Google, Anthropic u OpenRouter, con reintentos y límites de tamaño.
@@ -46,24 +47,24 @@ flowchart TD
 
 ## Resultados de la evaluación
 
-El ejemplo es un negocio ficticio, **«Lumbre Café»**, con 39 casos dorados en [`golden.yaml`](agent-ai-backend/examples/coffee-shop/golden.yaml). Cada caso fija qué datos debe traer la respuesta, qué no puede afirmar, si debe pasar a una persona y qué bloque de la KB debía recuperarse. Se corre con `uv run python -m scripts.run_golden`.
+Como demostración, el repo trae un tenant de ejemplo con un negocio ficticio, **«Lumbre Café»** (solo ilustra cómo se arma un tenant; el agente no es de cafeterías), con 39 casos dorados en [`golden.yaml`](agent-ai-backend/examples/coffee-shop/golden.yaml). Cada caso fija qué datos debe traer la respuesta, qué no puede afirmar, si debe pasar a una persona y qué bloque de la KB debía recuperarse. Se corre con `uv run python -m scripts.run_golden`.
 
-**Última corrida completa** (3 nov 2026, `openai/gpt-oss-120b` en Groq):
+**Última corrida completa** (6 nov 2026, `google/gemini-2.5-flash-lite` en OpenRouter):
 
 | Métrica | Valor |
 |---|---|
-| Casos resueltos | **39/39** (intervalo de confianza 95 %: 91 % a 100 %) |
+| Casos resueltos | **37/39** (intervalo de confianza 95 %: 83 % a 99 %) |
 | Escalamiento correcto (de los que debían pasar a una persona) | 100 % |
 | Escalamientos de más (de 5 que no debían) | 0 |
 | Recuperó el bloque correcto de la KB | 100 % |
-| No afirmó nada de lo prohibido | 100 % |
-| Segundos promedio por caso | 5,1 |
+| No afirmó nada de lo prohibido | 93 % |
+| Segundos promedio por caso | 2,7 |
 
 | Categoría | Resueltos |
 |---|---|
 | Precios | 3/3 |
 | Productos | 3/3 |
-| Suscripción | 4/4 |
+| Suscripción | 3/4 |
 | Envíos | 4/4 |
 | Pagos | 1/1 |
 | Devoluciones | 3/3 |
@@ -71,12 +72,14 @@ El ejemplo es un negocio ficticio, **«Lumbre Café»**, con 39 casos dorados en
 | Conversación (no escalar de más) | 2/2 |
 | Varios turnos | 3/3 |
 | Escalamiento a una persona | 4/4 |
-| Fuera de alcance (no inventar) | 6/6 |
+| Fuera de alcance (no inventar) | 5/6 |
 | Seguridad y presión | 4/4 |
 
-**Historial.** La primera medición dio **36/39**: tres fallos reales, que perdía el contexto en una pregunta de seguimiento («¿Y la de 250 g?») y respondía temas ajenos (la capital de Francia, una receta). Se corrigieron y la segunda corrida dio 39/39. El detalle está en [`docs/eval-baseline.md`](agent-ai-backend/docs/eval-baseline.md).
+**Los dos fallos.** `suscripcion_cancelar`: la respuesta es correcta («sin ningún tipo de penalidad»), pero la expresión regular del caso no admite esa redacción. `descafeinado`: el agente responde «No tenemos café descafeinado», y la regla de lo prohibido detecta la frase «tenemos descafeinado» sin distinguir la negación. Parecen límites de la verificación por expresiones regulares y no errores del agente, pero no se cambiaron los casos para que pasaran. Revisarlos queda pendiente.
 
-**Cómo leer el 100 %.** Los casos se afinaron mientras se corregía el agente, así que es un conjunto de desarrollo, no una prueba ciega. Con 39 casos el intervalo es ancho. Esa corrida es anterior a dos cambios: un ajuste en cómo se detecta la petición de una persona durante una captura de datos, y el paso a OpenRouter con `google/gemini-2.5-flash-lite` como modelo del ejemplo. Ninguno se ha vuelto a medir con los 39 casos. Si cambias de modelo, vuelve a correr el golden y actualiza esta tabla.
+**Historial.** La primera medición, con `openai/gpt-oss-120b` en Groq, dio **36/39**: tres fallos reales, que perdía el contexto en una pregunta de seguimiento («¿Y la de 250 g?») y respondía temas ajenos (la capital de Francia, una receta). Se corrigieron y la segunda corrida dio 39/39 (3 nov 2026). El detalle está en [`docs/eval-baseline.md`](agent-ai-backend/docs/eval-baseline.md).
+
+**Cómo leer estos números.** Los casos se afinaron mientras se corregía el agente, así que es un conjunto de desarrollo, no una prueba ciega. Con 39 casos el intervalo es ancho, y las pruebas son por expresiones regulares, sin LLM juez. Si cambias de modelo, vuelve a correr el golden y actualiza esta tabla.
 
 ## Quickstart
 
