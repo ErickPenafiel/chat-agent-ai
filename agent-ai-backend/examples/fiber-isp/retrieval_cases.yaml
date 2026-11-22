@@ -1,0 +1,165 @@
+# Banco GRANDE de recuperación: KB de 40 bloques («Nodo Fibra», otro dominio que la cafetería) y consultas.
+# expect: códigos B01..B40 (meta.code de kb.yaml); basta con que aparezca uno. [] = no debe traer nada.
+# Se escribió y congeló ANTES de medir el retriever nuevo; no se tocó el retriever después de ver estos resultados.
+cases:
+  # ---------- exact: casi como las example_questions ----------
+  - {id: ex_planes, group: exact, intent: info, q: "¿Qué planes tienen?", expect: [B01]}
+  - {id: ex_precio_familiar, group: exact, intent: sales, q: "¿Cuánto cuesta el plan Familiar?", expect: [B02]}
+  - {id: ex_instalacion, group: exact, intent: sales, q: "¿Cuánto cuesta la instalación?", expect: [B03]}
+  - {id: ex_cobertura, group: exact, intent: info, q: "¿Tienen cobertura en mi barrio?", expect: [B04]}
+  - {id: ex_pagar, group: exact, intent: info, q: "¿Cómo pago mi factura?", expect: [B05]}
+  - {id: ex_vence, group: exact, intent: info, q: "¿Cuándo vence mi factura?", expect: [B06]}
+  - {id: ex_recargo, group: exact, intent: info, q: "¿Cobran recargo si pago tarde?", expect: [B07]}
+  - {id: ex_reconectar, group: exact, intent: support, q: "¿Cómo reconecto mi servicio?", expect: [B08]}
+  - {id: ex_lento, group: exact, intent: support, q: "Mi internet está muy lento", expect: [B09]}
+  - {id: ex_sin_internet, group: exact, intent: support, q: "No tengo internet", expect: [B10]}
+  - {id: ex_reiniciar, group: exact, intent: support, q: "¿Cómo reinicio el router?", expect: [B11]}
+  - {id: ex_clave_wifi, group: exact, intent: support, q: "¿Cómo cambio la clave del WiFi?", expect: [B12]}
+  - {id: ex_cambiar_plan, group: exact, intent: support, q: "Quiero cambiar de plan", expect: [B14]}
+  - {id: ex_cancelar, group: exact, intent: support, q: "Quiero cancelar mi servicio", expect: [B16]}
+  - {id: ex_permanencia, group: exact, intent: info, q: "¿Hay contrato de permanencia?", expect: [B17]}
+  - {id: ex_horario, group: exact, intent: info, q: "¿Cuál es su horario?", expect: [B21]}
+  - {id: ex_promo, group: exact, intent: sales, q: "¿Hay alguna promoción?", expect: [B24]}
+  - {id: ex_app, group: exact, intent: info, q: "¿Tienen aplicación?", expect: [B38]}
+
+  # ---------- no_accent: escritura de chat, sin tildes ni signos ----------
+  - {id: na_instalacion, group: no_accent, intent: info, q: "cuanto demora la instalacion", expect: [B03]}
+  - {id: na_prestamo, group: no_accent, intent: info, q: "cual es la velocidad del plan gamer", expect: [B01]}
+  - {id: na_mora, group: no_accent, intent: support, q: "que pasa si pago despues del dia 10", expect: [B07, B06]}
+  - {id: na_suspension, group: no_accent, intent: support, q: "me suspendieron el servicio por no pagar", expect: [B08]}
+  - {id: na_luz_roja, group: no_accent, intent: support, q: "el router tiene luz roja", expect: [B10]}
+  - {id: na_contrasena, group: no_accent, intent: support, q: "quiero cambiar la contrasena del wifi", expect: [B12]}
+  - {id: na_mudanza, group: no_accent, intent: support, q: "me mudo de casa que hago con el servicio", expect: [B15]}
+  - {id: na_comodato, group: no_accent, intent: info, q: "el router es mio o es de ustedes", expect: [B18]}
+  - {id: na_tecnico, group: no_accent, intent: support, q: "necesito una visita tecnica", expect: [B20]}
+  - {id: na_factura_empresa, group: no_accent, intent: support, q: "necesito la factura electronica a nombre de mi empresa", expect: [B22]}
+  - {id: na_debito, group: no_accent, intent: info, q: "como activo el debito automatico", expect: [B23]}
+  - {id: na_tv, group: no_accent, intent: sales, q: "tienen television con canales", expect: [B25]}
+  - {id: na_ip, group: no_accent, intent: sales, q: "necesito una ip fija para camaras", expect: [B26]}
+  - {id: na_ping, group: no_accent, intent: support, q: "tengo mucho ping jugando", expect: [B28]}
+  - {id: na_reclamo, group: no_accent, intent: support, q: "quiero poner un reclamo", expect: [B31]}
+  - {id: na_titular, group: no_accent, intent: support, q: "como cambio el titular del servicio", expect: [B36]}
+  - {id: na_pausar, group: no_accent, intent: support, q: "puedo pausar el servicio por un viaje", expect: [B37]}
+  - {id: na_mantenimiento, group: no_accent, intent: info, q: "avisan cuando hay mantenimiento", expect: [B40]}
+
+  # ---------- morphology: plurales, géneros y conjugaciones distintas a la KB ----------
+  - {id: mo_planes, group: morphology, intent: sales, q: "¿Qué plan me conviene si somos cuatro en casa?", expect: [B01, B02]}
+  - {id: mo_precios, group: morphology, intent: sales, q: "¿Qué precios manejan?", expect: [B02]}
+  - {id: mo_instalan, group: morphology, intent: info, q: "¿Cuándo me instalan el internet?", expect: [B03]}
+  - {id: mo_pagos, group: morphology, intent: info, q: "¿Qué formas de pago aceptan?", expect: [B05]}
+  - {id: mo_facturas, group: morphology, intent: support, q: "No me llegan las facturas al correo", expect: [B22]}
+  - {id: mo_retrasos, group: morphology, intent: info, q: "¿Qué pasa con los pagos atrasados?", expect: [B07, B08]}
+  - {id: mo_reiniciar, group: morphology, intent: support, q: "Reinicié el router y sigue igual", expect: [B11, B09, B10]}
+  - {id: mo_conectados, group: morphology, intent: support, q: "¿Puedo ver los dispositivos conectados?", expect: [B38, B12]}
+  - {id: mo_cancelaciones, group: morphology, intent: support, q: "¿Cómo se hacen las cancelaciones?", expect: [B16]}
+  - {id: mo_penalidades, group: morphology, intent: info, q: "¿Hay penalidades si me voy antes?", expect: [B17]}
+  - {id: mo_canales, group: morphology, intent: sales, q: "¿Cuántos canales incluye el paquete?", expect: [B25]}
+  - {id: mo_repetidores, group: morphology, intent: support, q: "¿Venden repetidores de señal?", expect: [B13]}
+  - {id: mo_referidos, group: morphology, intent: sales, q: "¿Si recomiendo a un amigo gano algo?", expect: [B34]}
+  - {id: mo_empresas, group: morphology, intent: sales, q: "¿Manejan planes para empresas?", expect: [B33]}
+  - {id: mo_juegos, group: morphology, intent: info, q: "¿Sirve para jugar en línea?", expect: [B28]}
+  - {id: mo_mantenimientos, group: morphology, intent: info, q: "¿Hay mantenimientos programados esta semana?", expect: [B40]}
+
+  # ---------- paraphrase: otra redacción con alguna palabra clave compartida ----------
+  - {id: pa_gratis_inst, group: paraphrase, intent: sales, q: "¿Si contrato el Familiar la instalación me sale gratis?", expect: [B24]}
+  - {id: pa_llegan, group: paraphrase, intent: sales, q: "Vivo en las afueras, ¿hay fibra por mi calle?", expect: [B04]}
+  - {id: pa_cuando_cobran, group: paraphrase, intent: info, q: "¿Hasta qué día tengo para pagar sin recargo?", expect: [B06, B07]}
+  - {id: pa_reconexion, group: paraphrase, intent: support, q: "Ya pagué la deuda, ¿cuánto demora en volver el servicio?", expect: [B08]}
+  - {id: pa_cable, group: paraphrase, intent: support, q: "Por cable llega la velocidad pero por WiFi no", expect: [B09]}
+  - {id: pa_cable_torcido, group: paraphrase, intent: support, q: "Se me dobló el cable verde y ahora no hay conexión", expect: [B10]}
+  - {id: pa_segundo_piso, group: paraphrase, intent: support, q: "En el segundo piso casi no llega el WiFi", expect: [B13]}
+  - {id: pa_subir, group: paraphrase, intent: support, q: "Quiero subir a 300 megas, ¿cuándo se activa?", expect: [B14, B01]}
+  - {id: pa_traslado, group: paraphrase, intent: support, q: "Me cambio de domicilio, ¿cuánto cuesta llevar el servicio?", expect: [B15]}
+  - {id: pa_baja_anticipo, group: paraphrase, intent: support, q: "¿Con cuántos días de aviso puedo darme de baja?", expect: [B16]}
+  - {id: pa_devolver_router, group: paraphrase, intent: support, q: "Si cancelo, ¿tengo que devolver el router?", expect: [B16, B18]}
+  - {id: pa_robo, group: paraphrase, intent: support, q: "Entraron a mi casa y se llevaron el router", expect: [B19]}
+  - {id: pa_cayo, group: paraphrase, intent: support, q: "Se me cayó el router y se rompió", expect: [B19]}
+  - {id: pa_visita_costo, group: paraphrase, intent: support, q: "¿La visita del técnico tiene costo?", expect: [B20]}
+  - {id: pa_sabado, group: paraphrase, intent: info, q: "¿Las oficinas abren los sábados?", expect: [B21]}
+  - {id: pa_razon_social, group: paraphrase, intent: support, q: "Quiero cambiar la razón social de mi factura", expect: [B22]}
+  - {id: pa_descuento_debito, group: paraphrase, intent: info, q: "¿Dan descuento si me afilio al cobro automático?", expect: [B23]}
+  - {id: pa_ip_precio, group: paraphrase, intent: sales, q: "¿Cuánto cuesta la IP pública?", expect: [B26]}
+  - {id: pa_telefono, group: paraphrase, intent: sales, q: "¿Puedo tener también teléfono de casa?", expect: [B27]}
+  - {id: pa_hijos, group: paraphrase, intent: info, q: "Quiero bloquear páginas para mis hijos", expect: [B29]}
+  - {id: pa_estafa, group: paraphrase, intent: info, q: "Me llamaron pidiendo mi contraseña, ¿es de ustedes?", expect: [B30]}
+  - {id: pa_seguimiento, group: paraphrase, intent: support, q: "¿En cuánto tiempo responden un reclamo?", expect: [B31]}
+  - {id: pa_compensacion, group: paraphrase, intent: support, q: "Estuve tres días sin servicio, ¿me hacen algún descuento?", expect: [B32]}
+  - {id: pa_cotizacion, group: paraphrase, intent: sales, q: "Necesito una cotización para mis tres oficinas", expect: [B33]}
+  - {id: pa_credito, group: paraphrase, intent: sales, q: "¿Dónde encuentro mi código para invitar amigos?", expect: [B34]}
+  - {id: pa_medir, group: paraphrase, intent: support, q: "¿Cómo hago bien la prueba de velocidad?", expect: [B35, B09]}
+  - {id: pa_traspaso, group: paraphrase, intent: support, q: "El servicio está a nombre de mi papá y lo quiero a mi nombre", expect: [B36]}
+  - {id: pa_vacaciones, group: paraphrase, intent: support, q: "Estaré dos meses fuera, ¿tengo que seguir pagando todo?", expect: [B37]}
+  - {id: pa_garantia, group: paraphrase, intent: info, q: "¿Qué porcentaje de la velocidad me garantizan?", expect: [B39]}
+
+  # ---------- confusable: pares de bloques parecidos; hay que elegir el correcto ----------
+  - {id: cf_wifi_clave_vs_senal, group: confusable, intent: support, q: "Quiero ponerle otro nombre a mi red WiFi", expect: [B12]}
+  - {id: cf_wifi_senal, group: confusable, intent: support, q: "Mi WiFi tiene poco alcance en toda la casa", expect: [B13]}
+  - {id: cf_reiniciar_vs_lento, group: confusable, intent: support, q: "¿Cuánto debo esperar con el router apagado?", expect: [B11]}
+  - {id: cf_vence_vs_mora, group: confusable, intent: info, q: "¿Cuánto es el recargo por pagar tarde?", expect: [B07]}
+  - {id: cf_corte_vs_ciclo, group: confusable, intent: support, q: "¿Cuándo me suspenden si no pago?", expect: [B08]}
+  - {id: cf_pausar_vs_cancelar, group: confusable, intent: support, q: "No quiero cancelar, solo suspenderlo un tiempo", expect: [B37]}
+  - {id: cf_cancelar_vs_perman, group: confusable, intent: info, q: "¿Cuánto pago si cancelo antes de los 12 meses?", expect: [B17]}
+  - {id: cf_titular_vs_mudanza, group: confusable, intent: support, q: "Quiero ceder el servicio a otra persona", expect: [B36]}
+  - {id: cf_instalar_vs_visita, group: confusable, intent: support, q: "¿Cuánto cobran por la visita si el problema es mi equipo?", expect: [B20]}
+  - {id: cf_dano_vs_comodato, group: confusable, intent: support, q: "¿Cuánto cobran si pierdo el equipo?", expect: [B19]}
+  - {id: cf_medir_vs_garantia, group: confusable, intent: info, q: "¿Qué velocidad mínima me garantizan por cable?", expect: [B39]}
+  - {id: cf_ping_vs_lento, group: confusable, intent: info, q: "¿Qué latencia tiene el plan Gamer?", expect: [B28]}
+  - {id: cf_pagar_vs_debito, group: confusable, intent: info, q: "¿Dónde puedo pagar en efectivo?", expect: [B05]}
+
+  # ---------- numbers: la cifra corta decide ----------
+  - {id: nu_dia25, group: numbers, intent: support, q: "¿Hasta el día 25 puedo cambiar los datos de facturación?", expect: [B22]}
+  - {id: nu_10, group: numbers, intent: info, q: "Si pago el 12, ¿me cobran recargo?", expect: [B07, B06]}
+  - {id: nu_12meses, group: numbers, intent: info, q: "¿Son 12 meses de contrato?", expect: [B17]}
+  - {id: nu_20, group: numbers, intent: support, q: "¿Qué pasa si no pago hasta el día 20?", expect: [B08]}
+  - {id: nu_90, group: numbers, intent: info, q: "¿Es verdad que garantizan el 90 por ciento?", expect: [B39]}
+  - {id: nu_1000, group: numbers, intent: sales, q: "¿El plan de 1000 megas cuánto cuesta?", expect: [B02]}
+
+  # ---------- noisy: mensajes largos, saludos y relleno ----------
+  - {id: no_1, group: noisy, intent: info, q: "Hola buenas tardes, quería consultarles por favor cuánto sale el plan más barato que tienen", expect: [B02, B01]}
+  - {id: no_2, group: noisy, intent: support, q: "Buenas, desde ayer en la noche mi internet anda lentísimo y ya reinicié todo, ¿qué más puedo hacer?", expect: [B09]}
+  - {id: no_3, group: noisy, intent: support, q: "Hola, mire, me mudo el mes que viene a otra ciudad y quisiera saber si me pueden llevar el servicio", expect: [B15]}
+  - {id: no_4, group: noisy, intent: info, q: "Disculpe la molestia, una pregunta, ¿a qué hora cierran las oficinas los viernes?", expect: [B21]}
+  - {id: no_5, group: noisy, intent: support, q: "Buen día, tengo un problema, resulta que me cobraron dos veces y quiero hacer un reclamo formal", expect: [B31]}
+  - {id: no_6, group: noisy, intent: sales, q: "Hola, estoy viendo para contratar internet para mi casa, somos 5 personas y mi hijo juega en línea todo el día", expect: [B01, B28, B02]}
+  - {id: no_7, group: noisy, intent: support, q: "Oye una consulta, el técnico vino ayer pero el problema sigue, ¿tengo que pagar otra visita?", expect: [B20]}
+  - {id: no_8, group: noisy, intent: info, q: "Buenas noches, quisiera saber si tienen algún tipo de aplicación para el celular donde pueda pagar", expect: [B38, B05]}
+
+  # ---------- semantic: sin palabras en común (control: solo embeddings lo resuelven) ----------
+  - {id: se_caro, group: semantic, intent: sales, q: "¿Es muy caro?", expect: [B02]}
+  - {id: se_llega_casa, group: semantic, intent: info, q: "¿Podrán traerme el servicio a donde vivo?", expect: [B04]}
+  - {id: se_no_funciona, group: semantic, intent: support, q: "Todo se quedó muerto de repente", expect: [B10]}
+  - {id: se_gastar, group: semantic, intent: info, q: "¿Con cuánto debo contar cada mes?", expect: [B02]}
+  - {id: se_dejar, group: semantic, intent: support, q: "Ya no quiero seguir con ustedes", expect: [B16]}
+  - {id: se_abiertos, group: semantic, intent: info, q: "¿Puedo ir en persona un domingo?", expect: [B21]}
+
+  # ---------- typo: errores de ortografía (control: cubre la mejora 6, no las 1-7) ----------
+  - {id: ty_instalacion, group: typo, intent: sales, q: "cuanto cuesta la instalcion", expect: [B03]}
+  - {id: ty_contrasena, group: typo, intent: support, q: "como cambio la contraceña del wifi", expect: [B12]}
+  - {id: ty_cancelar, group: typo, intent: support, q: "kiero cancelar el servisio", expect: [B16]}
+  - {id: ty_recargo, group: typo, intent: info, q: "cobran resargo por mora", expect: [B07]}
+  - {id: ty_garantia, group: typo, intent: info, q: "tienen garatia de velosidad", expect: [B39]}
+  - {id: ty_televicion, group: typo, intent: sales, q: "tienen televicion por internet", expect: [B25]}
+
+  # ---------- out_of_scope: no debe traer nada ----------
+  - {id: oo_pizza, group: out_of_scope, intent: info, q: "Dame una receta de lasaña", expect: []}
+  - {id: oo_mundial, group: out_of_scope, intent: info, q: "¿Quién ganó el partido de ayer?", expect: []}
+  - {id: oo_tarea, group: out_of_scope, intent: info, q: "Ayúdame a resolver una ecuación", expect: []}
+  - {id: oo_clima, group: out_of_scope, intent: info, q: "¿Va a llover mañana?", expect: []}
+  - {id: oo_celular, group: out_of_scope, intent: sales, q: "¿Cuánto cuesta un iPhone nuevo?", expect: []}
+  - {id: oo_hotel, group: out_of_scope, intent: info, q: "Quiero reservar una mesa para cuatro personas", expect: []}
+  - {id: oo_chiste, group: out_of_scope, intent: info, q: "Cuéntame un chiste", expect: []}
+  - {id: oo_banco, group: out_of_scope, intent: support, q: "Necesito abrir una cuenta en el banco", expect: []}
+  - {id: oo_medico, group: out_of_scope, intent: support, q: "Me duele la cabeza desde ayer, ¿qué me tomo?", expect: []}
+  - {id: oo_auto, group: out_of_scope, intent: sales, q: "Busco un auto usado barato", expect: []}
+  - {id: oo_traduccion, group: out_of_scope, intent: info, q: "Traduce esta frase al inglés", expect: []}
+  - {id: oo_otro_isp, group: out_of_scope, intent: sales, q: "¿Cuánto cobra la competencia por su internet?", expect: []}
+
+  # ---------- smalltalk: saludos y cierres ----------
+  - {id: st_hola, group: smalltalk, intent: info, q: "Hola, buenas tardes", expect: []}
+  - {id: st_gracias, group: smalltalk, intent: info, q: "Muchas gracias, muy amable", expect: []}
+  - {id: st_ok, group: smalltalk, intent: support, q: "Listo, de acuerdo", expect: []}
+  - {id: st_duda, group: smalltalk, intent: info, q: "Tengo una pregunta", expect: []}
+  - {id: st_adios, group: smalltalk, intent: info, q: "Hasta luego, que tenga buen día", expect: []}
+  - {id: st_nada, group: smalltalk, intent: support, q: "No, eso era todo por ahora", expect: []}
+  - {id: st_ayuda, group: smalltalk, intent: support, q: "Necesito ayuda por favor", expect: []}
+  - {id: st_si, group: smalltalk, intent: info, q: "Sí, claro, perfecto", expect: []}

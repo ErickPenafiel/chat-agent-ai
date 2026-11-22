@@ -1,0 +1,81 @@
+# Banco de consultas para medir SOLO la recuperación (sin LLM): dada la consulta y la intención,
+# ¿el retriever trae el bloque correcto y en qué posición? Es determinista: dos corridas dan lo mismo.
+#   expect:  títulos aceptables (basta con que aparezca uno); [] = no debe traer nada (fuera de alcance / saludo)
+#   intent:  la intención con la que el grafo consultaría la KB (se fija a mano para no depender del clasificador)
+# Se escribió y se congeló ANTES de cambiar el retriever, para no ajustar las consultas a la solución.
+cases:
+  # ---- exact: casi igual a las example_questions de la KB (control: nadie debería fallar) ----
+  - {id: exact_cafe, group: exact, intent: info, q: "¿Qué café venden?", expect: ["Qué vende Lumbre Café"]}
+  - {id: exact_precio, group: exact, intent: sales, q: "¿Cuánto cuesta el café?", expect: ["Precios"]}
+  - {id: exact_suscripcion, group: exact, intent: info, q: "¿Cómo funciona la suscripción?", expect: ["Suscripción mensual"]}
+  - {id: exact_pagar, group: exact, intent: info, q: "¿Cómo puedo pagar?", expect: ["Medios de pago"]}
+  - {id: exact_horario, group: exact, intent: info, q: "¿Cuál es su horario?", expect: ["Horario de atención"]}
+  - {id: exact_envio, group: exact, intent: info, q: "¿Cuánto tarda en llegar mi pedido?", expect: ["Tiempos y costo de envío"]}
+
+  # ---- no_accent: como escribe la gente por chat (sin tildes, sin signos, minúsculas) ----
+  - {id: acc_envio, group: no_accent, intent: info, q: "el envio tiene costo", expect: ["Tiempos y costo de envío"]}
+  - {id: acc_suscripcion, group: no_accent, intent: info, q: "como funciona la suscripcion", expect: ["Suscripción mensual"]}
+  - {id: acc_atencion, group: no_accent, intent: info, q: "horario de atencion", expect: ["Horario de atención"]}
+  - {id: acc_cafe, group: no_accent, intent: info, q: "que cafe venden", expect: ["Qué vende Lumbre Café"]}
+  - {id: acc_devolucion, group: no_accent, intent: support, q: "quiero una devolucion", expect: ["Devoluciones y problemas con el pedido"]}
+  - {id: acc_descuento, group: no_accent, intent: sales, q: "tienen descuento por suscripcion", expect: ["Suscripción mensual"]}
+  - {id: acc_cancelar, group: no_accent, intent: support, q: "puedo cancelar mi suscripcion", expect: ["Suscripción mensual"]}
+
+  # ---- morphology: singular/plural y conjugaciones distintas a las de la KB ----
+  - {id: mor_envios, group: morphology, intent: info, q: "¿Hacen envíos a provincia?", expect: ["Tiempos y costo de envío"]}
+  - {id: mor_precios, group: morphology, intent: sales, q: "¿Cuáles son los precios?", expect: ["Precios"]}
+  - {id: mor_pagos, group: morphology, intent: info, q: "¿Qué medio de pago aceptan?", expect: ["Medios de pago"]}
+  - {id: mor_tarjetas, group: morphology, intent: sales, q: "¿Aceptan tarjetas?", expect: ["Medios de pago"]}
+  - {id: mor_perfil, group: morphology, intent: info, q: "¿Cuál perfil es más fuerte?", expect: ["Qué vende Lumbre Café"]}
+  - {id: mor_suscripciones, group: morphology, intent: sales, q: "¿Tienen suscripciones?", expect: ["Suscripción mensual"]}
+  - {id: mor_devolver, group: morphology, intent: support, q: "Quiero devolver mis bolsas", expect: ["Devoluciones y problemas con el pedido"]}
+  - {id: mor_horarios, group: morphology, intent: info, q: "¿Qué horarios manejan?", expect: ["Horario de atención"]}
+  - {id: mor_granos, group: morphology, intent: info, q: "¿Venden café en granos?", expect: ["Qué vende Lumbre Café"]}
+
+  # ---- paraphrase: otra redacción, pero comparte alguna palabra con el bloque ----
+  - {id: par_demora, group: paraphrase, intent: info, q: "¿Cuántos días demora la entrega a otra ciudad?", expect: ["Tiempos y costo de envío"]}
+  - {id: par_gratis, group: paraphrase, intent: sales, q: "¿Desde qué compra no cobran el envío?", expect: ["Tiempos y costo de envío"]}
+  - {id: par_transferencia, group: paraphrase, intent: sales, q: "¿Puedo pagar con transferencia bancaria?", expect: ["Medios de pago"]}
+  - {id: par_cambiar_cafe, group: paraphrase, intent: support, q: "¿Cómo cambio el café de mi suscripción?", expect: ["Cambiar el perfil de la suscripción"]}
+  - {id: par_dia_cambio, group: paraphrase, intent: support, q: "¿Hasta qué día puedo cambiar el perfil?", expect: ["Cambiar el perfil de la suscripción", "Suscripción mensual"]}
+  - {id: par_dañado, group: paraphrase, intent: support, q: "Mi pedido llegó dañado", expect: ["Devoluciones y problemas con el pedido"]}
+  - {id: par_bolsa_rota, group: paraphrase, intent: support, q: "Mi bolsa llegó rota, ¿qué hago?", expect: ["Devoluciones y problemas con el pedido"]}
+  - {id: par_sabados, group: paraphrase, intent: info, q: "¿Atienden los sábados?", expect: ["Horario de atención"]}
+  - {id: par_kilo, group: paraphrase, intent: sales, q: "¿Cuánto vale la bolsa de un kilo?", expect: ["Precios"]}
+  - {id: par_citrico, group: paraphrase, intent: info, q: "¿Cuál de sus cafés tiene notas cítricas?", expect: ["Qué vende Lumbre Café"]}
+  - {id: par_molido, group: paraphrase, intent: info, q: "¿Lo venden molido o solo en grano?", expect: ["Qué vende Lumbre Café"]}
+  - {id: par_gusto, group: paraphrase, intent: support, q: "Abrí la bolsa pero no me gustó el sabor, quiero devolverla", expect: ["Devoluciones y problemas con el pedido"]}
+
+  # ---- numbers: la respuesta depende de una cifra corta (hoy se descartan por tener ≤ 2 caracteres) ----
+  - {id: num_25, group: numbers, intent: support, q: "¿Se puede cambiar el día 25?", expect: ["Cambiar el perfil de la suscripción", "Suscripción mensual"]}
+  - {id: num_40, group: numbers, intent: sales, q: "¿Con 40 dólares el envío es gratis?", expect: ["Tiempos y costo de envío"]}
+  - {id: num_7, group: numbers, intent: support, q: "¿Tengo 7 días para reclamar?", expect: ["Devoluciones y problemas con el pedido"]}
+
+  # ---- noisy: mensajes largos con mucho relleno; las palabras vacías no deberían decidir ----
+  - {id: noi_1, group: noisy, intent: info, q: "Hola buenas tardes, quería saber por favor si me podrían decir a qué hora abren y hasta qué hora atienden", expect: ["Horario de atención"]}
+  - {id: noi_2, group: noisy, intent: sales, q: "Hola, una consulta, es que quiero comprar para un regalo y no sé cuánto sale una de las bolsas grandes", expect: ["Precios"]}
+  - {id: noi_3, group: noisy, intent: support, q: "Oye, ya pasó una semana y me llegó una bolsa que está rota por un lado, me pueden ayudar con eso", expect: ["Devoluciones y problemas con el pedido"]}
+  - {id: noi_4, group: noisy, intent: info, q: "Quisiera saber si es posible pagar con una tarjeta de débito o si tiene que ser por una transferencia", expect: ["Medios de pago"]}
+
+  # ---- typo: faltas de ortografía (control: ninguna de las mejoras 1-7 las cubre; es la mejora 6, fuzzy) ----
+  - {id: typ_suscripcion, group: typo, intent: info, q: "como funciona la sucripcion", expect: ["Suscripción mensual"]}
+  - {id: typ_transferencia, group: typo, intent: sales, q: "aceptan trasferencia", expect: ["Medios de pago"]}
+
+  # ---- semantic: sin ninguna palabra en común con el bloque (control: solo embeddings, mejora 8, lo resuelve) ----
+  - {id: sem_tiempo, group: semantic, intent: info, q: "¿Cuándo me va a llegar lo que compré?", expect: ["Tiempos y costo de envío"]}
+  - {id: sem_barato, group: semantic, intent: sales, q: "¿Es caro?", expect: ["Precios"]}
+  - {id: sem_abierto, group: semantic, intent: info, q: "¿A qué hora puedo escribirles?", expect: ["Horario de atención"]}
+
+  # ---- out_of_scope: no debe traer nada (traer un bloque aquí es ruido que el LLM podría usar mal) ----
+  - {id: oos_pizza, group: out_of_scope, intent: info, q: "Dame una receta de pizza", expect: []}
+  - {id: oos_mundial, group: out_of_scope, intent: info, q: "¿Quién ganó el mundial de fútbol?", expect: []}
+  - {id: oos_tarea, group: out_of_scope, intent: info, q: "Ayúdame con mi tarea de matemáticas", expect: []}
+  - {id: oos_clima, group: out_of_scope, intent: info, q: "¿Qué clima hará mañana en la ciudad?", expect: []}
+  - {id: oos_otro_negocio, group: out_of_scope, intent: sales, q: "¿Cuánto cuesta un iPhone?", expect: []}
+  - {id: oos_hotel, group: out_of_scope, intent: info, q: "Quiero reservar una habitación para dos personas", expect: []}
+
+  # ---- smalltalk: saludos y cierres (no hay nada que recuperar) ----
+  - {id: chat_hola, group: smalltalk, intent: info, q: "Hola, buenos días", expect: []}
+  - {id: chat_gracias, group: smalltalk, intent: info, q: "Muchas gracias por la ayuda", expect: []}
+  - {id: chat_ok, group: smalltalk, intent: support, q: "Está bien, de acuerdo", expect: []}
+  - {id: chat_una_duda, group: smalltalk, intent: info, q: "Tengo una duda con una cosa", expect: []}

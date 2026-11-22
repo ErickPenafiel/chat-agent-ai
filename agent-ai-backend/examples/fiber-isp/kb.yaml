@@ -1,0 +1,351 @@
+# Contenido FICTICIO de «Nodo Fibra» (proveedor de internet por fibra óptica). Precios, plazos y políticas inventados.
+# Segundo negocio de pruebas para medir la recuperación con una KB más grande y de otro dominio.
+# `meta.code` identifica cada bloque en el banco de consultas (retrieval_cases.yaml).
+blocks:
+  - title: Planes y velocidades
+    intents: [sales, info]
+    meta: {code: B01}
+    content: >
+      Nodo Fibra ofrece tres planes de internet residencial: Básico de 100 Mbps, Familiar de 300 Mbps y Gamer de 1000 Mbps.
+      Todos son simétricos (la subida es igual que la bajada) y sin límite de datos.
+    keywords: [planes, velocidad, megas, mbps]
+    example_questions: ["¿Qué planes tienen?", "¿Qué velocidades ofrecen?"]
+
+  - title: Precio de los planes
+    intents: [sales, info]
+    meta: {code: B02}
+    content: >
+      Plan Básico 20 USD al mes, Familiar 30 USD al mes y Gamer 55 USD al mes. Los precios incluyen impuestos.
+    keywords: [precio, costo, tarifa, mensualidad, cuánto]
+    example_questions: ["¿Cuánto cuesta el plan Familiar?", "¿Cuál es el precio mensual?"]
+
+  - title: Instalación, costo y plazos
+    intents: [sales, info, support]
+    meta: {code: B03}
+    content: >
+      La instalación cuesta 25 USD y se agenda entre 48 y 72 horas después de contratar. Un técnico lleva la fibra
+      hasta el domicilio, deja el router configurado y comprueba la velocidad contratada.
+    keywords: [instalación, instalar, técnico, agendar]
+    example_questions: ["¿Cuánto cuesta la instalación?", "¿En cuánto tiempo instalan?"]
+
+  - title: Cobertura
+    intents: [info, sales]
+    meta: {code: B04}
+    content: >
+      Hay cobertura en las zonas urbanas de las ciudades principales. Para confirmar una dirección se necesita el barrio
+      y la calle; si todavía no hay fibra, se anota al cliente en la lista de espera de su zona.
+    keywords: [cobertura, zona, dirección, llegan]
+    example_questions: ["¿Tienen cobertura en mi barrio?", "¿Llegan a mi zona?"]
+
+  - title: Cómo pagar la factura
+    intents: [info, support]
+    meta: {code: B05}
+    content: >
+      La factura se paga con tarjeta en la app, por transferencia bancaria o en efectivo en los puntos de pago
+      autorizados. El pago se refleja en el sistema en un máximo de 24 horas.
+    keywords: [pagar, pago, factura, transferencia, efectivo]
+    example_questions: ["¿Cómo pago mi factura?", "¿Dónde puedo pagar?"]
+
+  - title: Fecha de corte y vencimiento
+    intents: [info, support]
+    meta: {code: B06}
+    content: >
+      El ciclo de facturación va del 1 al 30 de cada mes. La factura se emite el día 1 y vence el día 10.
+    keywords: [vencimiento, corte, ciclo, fecha]
+    example_questions: ["¿Hasta qué día puedo pagar?", "¿Cuándo vence mi factura?"]
+
+  - title: Recargo por mora
+    intents: [support, info]
+    meta: {code: B07}
+    content: >
+      Si la factura no se paga hasta el día 10, se suma un recargo de 2 USD. El recargo se cobra una sola vez por factura vencida.
+    keywords: [mora, recargo, atraso, multa]
+    example_questions: ["¿Cobran recargo si pago tarde?"]
+
+  - title: Servicio suspendido y reconexión
+    intents: [support]
+    meta: {code: B08}
+    content: >
+      Si la factura sigue impaga el día 20, el servicio se suspende. Para reconectarlo se paga la deuda y la reconexión
+      es automática en un máximo de 4 horas, sin costo adicional.
+    keywords: [suspendido, suspensión, reconexión, reconectar]
+    example_questions: ["Me cortaron el internet por falta de pago", "¿Cómo reconecto mi servicio?"]
+
+  - title: Internet lento
+    intents: [support]
+    meta: {code: B09}
+    content: >
+      Si la velocidad es baja, conecta el equipo por cable al router y mide de nuevo. Si por cable sí llega la velocidad
+      del plan, el problema es el WiFi. Si tampoco llega, reinicia el router y, si sigue igual, agenda una visita técnica.
+    keywords: [lento, velocidad baja, se traba, tarda]
+    example_questions: ["Mi internet está muy lento", "La velocidad no es la que contraté"]
+
+  - title: Sin internet o luz roja en el router
+    intents: [support]
+    meta: {code: B10}
+    content: >
+      Si no hay conexión revisa la luz del router. Luz roja en el puerto de fibra significa que no llega señal: puede ser
+      un corte en la zona o un cable doblado. Verifica que el cable verde no esté torcido y espera 5 minutos antes de pedir una visita.
+    keywords: [sin internet, luz roja, caído, sin señal]
+    example_questions: ["No tengo internet", "Mi router tiene una luz roja"]
+
+  - title: Reiniciar el router
+    intents: [support]
+    meta: {code: B11}
+    content: >
+      Para reiniciar el router desconéctalo de la corriente durante 30 segundos y vuelve a conectarlo. Espera 3 minutos
+      hasta que las luces queden fijas. No uses el botón pequeño de atrás: eso borra la configuración.
+    example_questions: ["¿Cómo reinicio el router?"]
+
+  - title: Cambiar el nombre y la contraseña del WiFi
+    intents: [support, info]
+    meta: {code: B12}
+    content: >
+      Entra a la app Nodo Fibra, sección «Mi WiFi», y edita el nombre de la red y la contraseña. La clave debe tener
+      al menos 8 caracteres. Los dispositivos conectados tendrán que volver a conectarse.
+    keywords: [wifi, contraseña, clave, red, nombre]
+    example_questions: ["¿Cómo cambio la clave del WiFi?"]
+
+  - title: Mejorar la señal del WiFi
+    intents: [support, info]
+    meta: {code: B13}
+    content: >
+      Coloca el router en un lugar alto y central, lejos de paredes gruesas, espejos y microondas. Para casas de más de
+      dos pisos ofrecemos repetidores mesh por 5 USD al mes.
+    keywords: [señal, cobertura wifi, repetidor, mesh, alcance]
+    example_questions: ["El WiFi no llega al segundo piso"]
+
+  - title: Cambio de plan
+    intents: [support, sales]
+    meta: {code: B14}
+    content: >
+      Puedes subir o bajar de plan desde la app o por este chat. El cambio aplica desde la siguiente factura. Si subes de plan
+      la mejora de velocidad es inmediata, y la diferencia de precio se cobra desde el próximo ciclo.
+    keywords: [cambiar plan, subir, bajar, upgrade]
+    example_questions: ["Quiero cambiar de plan", "¿Puedo subir mi velocidad?"]
+
+  - title: Mudanza y traslado del servicio
+    intents: [support, info]
+    meta: {code: B15}
+    content: >
+      Si te mudas, solicita el traslado al menos 5 días antes con la nueva dirección. El traslado cuesta 15 USD
+      y se programa sujeto a que haya cobertura en el nuevo domicilio.
+    keywords: [mudanza, mudarme, traslado, nueva dirección]
+    example_questions: ["Me voy a mudar, ¿qué hago con mi internet?"]
+
+  - title: Cancelar el servicio
+    intents: [support]
+    meta: {code: B16}
+    content: >
+      La baja se solicita por este chat o en la app con 15 días de anticipación. Debe estar al día en los pagos y se devuelve
+      el router en comodato en cualquiera de nuestras oficinas.
+    keywords: [cancelar, baja, dar de baja, terminar contrato]
+    example_questions: ["Quiero cancelar mi servicio", "¿Cómo me doy de baja?"]
+
+  - title: Permanencia mínima y contrato
+    intents: [info, sales]
+    meta: {code: B17}
+    content: >
+      Los planes tienen una permanencia de 12 meses. Si se cancela antes, se cobra una penalidad proporcional a los meses
+      que faltan, con un máximo de 60 USD.
+    keywords: [permanencia, contrato, penalidad, plazo mínimo]
+    example_questions: ["¿Hay contrato de permanencia?"]
+
+  - title: Router y equipos en comodato
+    intents: [info, support]
+    meta: {code: B18}
+    content: >
+      El router y la ONU son propiedad de Nodo Fibra y se entregan en comodato mientras dure el servicio. El cliente es
+      responsable de cuidarlos y debe devolverlos al terminar el contrato.
+    keywords: [router, equipo, comodato, ONU]
+    example_questions: ["¿El router es mío?"]
+
+  - title: Equipo dañado, perdido o robado
+    intents: [support]
+    meta: {code: B19}
+    content: >
+      Si el equipo falla sin intervención del cliente, se cambia sin costo. Si se pierde, se roba o se daña por mal uso,
+      se cobra su valor de reposición de 60 USD. En caso de robo se pide una denuncia.
+    keywords: [dañado, robado, perdido, reposición]
+    example_questions: ["Me robaron el router", "Se me cayó el router y se rompió"]
+
+  - title: Visita técnica
+    intents: [support]
+    meta: {code: B20}
+    content: >
+      Las visitas técnicas se agendan por este chat en ventanas de mañana (8:00 a 12:00) o tarde (13:00 a 18:00).
+      La primera visita por falla del servicio es gratuita; si el problema es de equipos del cliente, cuesta 10 USD.
+    keywords: [visita, técnico, agendar, soporte técnico]
+    example_questions: ["Necesito que venga un técnico"]
+
+  - title: Horario y canales de atención
+    intents: [info]
+    meta: {code: B21}
+    content: >
+      Atendemos por este chat las 24 horas. Las oficinas abren de lunes a viernes de 8:30 a 17:30 y los sábados
+      de 9:00 a 12:30. También hay línea telefónica de soporte.
+    keywords: [horario, oficinas, abierto, atención, teléfono]
+    example_questions: ["¿Cuál es su horario?", "¿Dónde están las oficinas?"]
+
+  - title: Factura electrónica y datos de facturación
+    intents: [support, info]
+    meta: {code: B22}
+    content: >
+      La factura electrónica llega al correo registrado. Para cambiar la razón social o el número de identificación fiscal
+      se envía la solicitud con una copia del documento antes del día 25 para que aplique el mes siguiente.
+    keywords: [factura electrónica, razón social, NIT, correo, datos fiscales]
+    example_questions: ["Necesito la factura a nombre de mi empresa"]
+
+  - title: Débito automático
+    intents: [info, support]
+    meta: {code: B23}
+    content: >
+      Puedes afiliar tu tarjeta al débito automático desde la app y la factura se cobra sola cada día 5. Quienes lo usan
+      reciben un descuento de 1 USD mensual.
+    keywords: [débito automático, domiciliar, cobro automático]
+    example_questions: ["¿Puedo pagar automáticamente cada mes?"]
+
+  - title: Promociones vigentes
+    intents: [sales]
+    meta: {code: B24}
+    content: >
+      Esta temporada la instalación es gratis al contratar el plan Familiar o Gamer, y los primeros dos meses del plan
+      Básico tienen 50 % de descuento.
+    keywords: [promoción, oferta, descuento, gratis, promo]
+    example_questions: ["¿Hay alguna promoción?"]
+
+  - title: Televisión por internet
+    intents: [sales, info]
+    meta: {code: B25}
+    content: >
+      El paquete de TV incluye más de 90 canales y se ve en televisores inteligentes, celular y computador. Cuesta 8 USD
+      al mes adicional y no requiere antena ni decodificador.
+    keywords: [televisión, tv, canales, streaming]
+    example_questions: ["¿Tienen televisión?"]
+
+  - title: IP fija
+    intents: [sales, info]
+    meta: {code: B26}
+    content: >
+      La IP pública fija se contrata por 10 USD al mes. Sirve para cámaras de seguridad, servidores y acceso remoto.
+      Está disponible en los planes Familiar y Gamer.
+    keywords: [ip fija, ip pública, servidor, cámaras]
+
+  - title: Telefonía fija
+    intents: [sales, info]
+    meta: {code: B27}
+    content: >
+      Se puede sumar una línea de teléfono fijo por internet por 6 USD al mes con llamadas locales ilimitadas.
+      Se usa con el mismo router, conectando un teléfono convencional.
+    keywords: [telefonía, línea fija, llamadas]
+
+  - title: Juegos en línea y latencia
+    intents: [info, support]
+    meta: {code: B28}
+    content: >
+      Para jugar en línea conecta la consola o la computadora por cable al router. El plan Gamer tiene ruta prioritaria
+      con latencia típica menor a 10 ms. Se recomienda cerrar descargas mientras se juega.
+    keywords: [ping, latencia, gamer, consola, juegos]
+    example_questions: ["Tengo mucho ping en los juegos"]
+
+  - title: Control parental
+    intents: [info, support]
+    meta: {code: B29}
+    content: >
+      Desde la app se pueden crear perfiles para cada dispositivo, bloquear categorías de sitios y programar horarios de
+      conexión. El servicio es gratuito para todos los planes.
+    keywords: [control parental, bloquear, niños, perfiles, horarios]
+    example_questions: ["¿Cómo bloqueo páginas para mis hijos?"]
+
+  - title: Seguridad y fraudes
+    intents: [info]
+    meta: {code: B30}
+    content: >
+      Nodo Fibra nunca pide la contraseña de tu cuenta ni códigos de verificación por llamada o mensaje. Si recibes un
+      pedido así, no respondas y repórtalo por este chat.
+    keywords: [fraude, estafa, phishing, seguridad, sospechoso]
+
+  - title: Reclamos y tiempos de respuesta
+    intents: [support]
+    meta: {code: B31}
+    content: >
+      Los reclamos se registran por este chat y reciben un número de seguimiento. Se responden en un máximo de 5 días
+      hábiles; si el caso es técnico, en 48 horas.
+    keywords: [reclamo, queja, seguimiento, ticket]
+    example_questions: ["Quiero presentar un reclamo"]
+
+  - title: Compensación por caída del servicio
+    intents: [support, info]
+    meta: {code: B32}
+    content: >
+      Si el servicio estuvo caído por más de 24 horas seguidas por una falla de la red, se descuenta de la siguiente
+      factura el equivalente a los días sin servicio.
+    keywords: [compensación, descuento por caída, días sin servicio, reembolso]
+    example_questions: ["Estuve varios días sin internet, ¿me descuentan?"]
+
+  - title: Planes para empresas
+    intents: [sales, info]
+    meta: {code: B33}
+    content: >
+      Para negocios hay planes dedicados con velocidad garantizada, IP fija incluida y soporte prioritario. Un asesor
+      comercial prepara una cotización según la cantidad de oficinas y de equipos.
+    keywords: [empresa, negocio, corporativo, dedicado, cotización]
+    example_questions: ["¿Tienen planes para mi negocio?"]
+
+  - title: Programa de referidos
+    intents: [sales, info]
+    meta: {code: B34}
+    content: >
+      Por cada amigo que contrate con tu código, ambos reciben 10 USD de crédito en la factura. El código está en
+      la app, sección «Invitar».
+    keywords: [referidos, invitar, recomendar, código, crédito]
+
+  - title: Medir la velocidad
+    intents: [support, info]
+    meta: {code: B35}
+    content: >
+      Para medir bien, conecta una computadora por cable, cierra otras aplicaciones y usa el medidor de la app Nodo Fibra.
+      Las pruebas por WiFi pueden dar valores menores a los del plan.
+    keywords: [medir, test de velocidad, speedtest]
+
+  - title: Cambio de titular
+    intents: [support]
+    meta: {code: B36}
+    content: >
+      El cambio de titular lo solicita el dueño actual junto con el nuevo titular, con copia del documento de identidad
+      de ambos. No tiene costo y no reinicia la permanencia.
+    keywords: [titular, cambio de nombre, traspaso, ceder]
+
+  - title: Pausar el servicio por viaje
+    intents: [support, info]
+    meta: {code: B37}
+    content: >
+      Se puede pausar el servicio hasta 2 meses al año, con un mínimo de 15 días por pausa. Durante la pausa solo se paga
+      un cargo fijo de 5 USD mensuales.
+    keywords: [pausa, vacaciones, viaje, suspender temporalmente]
+    example_questions: ["Me voy de viaje, ¿puedo pausar el servicio?"]
+
+  - title: App Nodo Fibra
+    intents: [info]
+    meta: {code: B38}
+    content: >
+      Con la app puedes ver y pagar la factura, cambiar la clave del WiFi, medir la velocidad, agendar visitas
+      y ver los dispositivos conectados. Está disponible para Android y para iPhone.
+    keywords: [app, aplicación, móvil, descargar]
+    example_questions: ["¿Tienen aplicación?"]
+
+  - title: Garantía de velocidad
+    intents: [info, support]
+    meta: {code: B39}
+    content: >
+      Garantizamos como mínimo el 90 % de la velocidad contratada medida por cable. Si no se cumple, se hace una visita
+      técnica sin costo y se corrige el servicio.
+    keywords: [garantía, velocidad mínima, 90 %]
+
+  - title: Mantenimientos programados
+    intents: [info]
+    meta: {code: B40}
+    content: >
+      Los mantenimientos se avisan por correo y por la app con al menos 48 horas de anticipación, normalmente de madrugada,
+      y duran menos de 3 horas.
+    keywords: [mantenimiento, corte programado, aviso]
